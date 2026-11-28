@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn
+lightgbm
+ortools
+shap
+fastapi
+uvicorn
+streamlit
+folium

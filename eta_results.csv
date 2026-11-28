@@ -1,0 +1,3 @@
+,on_time_pct,avg_late_min,total_km,load_std_min
+Greedy EDF (naive ETA),87.12,4.0,1303.3,31.64
+Greedy EDF (ML ETA),93.42,1.32,1258.69,18.59
