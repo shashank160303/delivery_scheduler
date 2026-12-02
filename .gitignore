@@ -4,3 +4,4 @@ __pycache__/
 history.csv
 eta_model.joblib
 .DS_Store
+.venv/

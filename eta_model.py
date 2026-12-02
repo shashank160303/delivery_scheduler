@@ -41,3 +41,25 @@ def make_ml_eta(model):
         }])[FEATURES]
         return float(model.predict(x)[0])
     return ml_eta
+
+
+def eta_matrix(model, locs, dep_times, skill, rain):
+    """Batch-predict an NxN travel-time matrix (minutes) in one model call.
+
+    locs: Nx2 array of coordinates; dep_times: length-N departure times (min)
+    for each *origin* node; skill: courier speed multiplier.
+    """
+    locs = np.asarray(locs, dtype=float)
+    dep = np.asarray(dep_times, dtype=float)
+    n = len(locs)
+    dx = np.abs(locs[:, None, 0] - locs[None, :, 0])
+    dy = np.abs(locs[:, None, 1] - locs[None, :, 1])
+    X = pd.DataFrame({
+        "dist_km": np.hypot(dx, dy).ravel(),
+        "hour": np.repeat(dep / 60.0, n),
+        "rain": int(rain),
+        "skill": skill,
+        "dx": dx.ravel(),
+        "dy": dy.ravel(),
+    })[FEATURES]
+    return model.predict(X).reshape(n, n)
