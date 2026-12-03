@@ -13,7 +13,7 @@ from scheduler import greedy_edf, naive_eta
 from vrp_scheduler import make_vrp_scheduler
 
 N_SCENARIOS = int(sys.argv[1]) if len(sys.argv) > 1 else 20
-TIME_LIMIT = 8   # seconds of optimization per scenario
+TIME_LIMIT = 9   # seconds of optimization per scenario
 
 
 def run_one(seed):
@@ -24,8 +24,6 @@ def run_one(seed):
         "1. Greedy EDF (naive ETA)": evaluate(greedy_edf, sc, eta_fn=naive_eta),
         "2. Greedy EDF (ML ETA)": evaluate(greedy_edf, sc, eta_fn=ml),
         "3. OR-Tools VRP (ML ETA)": evaluate(make_vrp_scheduler(model, TIME_LIMIT), sc),
-        "4. OR-Tools VRP (ML ETA + 5 min buffer)":
-            evaluate(make_vrp_scheduler(model, TIME_LIMIT, buffer=5), sc),
     }
 
 

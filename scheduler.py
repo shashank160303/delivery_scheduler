@@ -11,7 +11,7 @@ def naive_eta(a, b, t, courier, rain):
 
 
 def _init_state(couriers):
-    return {c["id"]: {"loc": c["start"], "free_at": SHIFT_START, "route": []} for c in couriers}
+    return {c["id"]: {"loc": c["start"], "free_at": c.get("t0", SHIFT_START), "route": []} for c in couriers}
 
 
 def round_robin(parcels, couriers, eta_fn=None, rain=False):

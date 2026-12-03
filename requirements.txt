@@ -3,8 +3,12 @@ pandas
 scikit-learn
 lightgbm
 ortools
-shap
+joblib
 fastapi
 uvicorn
+pydantic
+httpx
+pytest
 streamlit
 folium
+requests

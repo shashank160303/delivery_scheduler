@@ -1,5 +1,4 @@
 ,on_time_pct,avg_late_min,total_km,load_std_min
-1. Greedy EDF (naive ETA),67.67,10.82,1351.44,39.37
-2. Greedy EDF (ML ETA),74.58,6.34,1345.39,26.35
-3. OR-Tools VRP (ML ETA),95.24,0.5,453.71,41.08
-4. OR-Tools VRP (ML ETA + 5 min buffer),95.62,0.48,493.87,40.89
+1. Greedy EDF (naive ETA),87.12,4.0,1303.3,31.64
+2. Greedy EDF (ML ETA),93.42,1.32,1258.69,18.59
+3. OR-Tools VRP (ML ETA),99.16,0.08,957.83,32.61

@@ -9,7 +9,7 @@ def simulate(routes, couriers, rain, seed):
     late_min, on_time, total, dist, finish, counts = [], 0, 0, 0.0, [], []
     for cid, route in routes.items():
         c = by_id[cid]
-        loc, t = c["start"], SHIFT_START
+        loc, t = c["start"], c.get("t0", SHIFT_START)
         for p in route:
             t += true_travel_time(loc, p["loc"], t, c["skill"], rain, rng)
             dist += euclid(loc, p["loc"]) * DETOUR
@@ -37,3 +37,19 @@ def evaluate(scheduler, scenario, eta_fn=None, n_runs=30):
     runs = [simulate(routes, scenario["couriers"], scenario["rain"], seed=s)
             for s in range(n_runs)]
     return {k: float(np.mean([r[k] for r in runs])) for k in runs[0]}
+
+
+def execute_arrivals(routes, couriers, rain, seed):
+    """Run routes in the true world; return {parcel_id: arrival_time_min}."""
+    rng = np.random.default_rng(seed)
+    by_id = {c["id"]: c for c in couriers}
+    out = {}
+    for cid, route in routes.items():
+        c = by_id[cid]
+        loc, t = c["start"], c.get("t0", SHIFT_START)
+        for p in route:
+            t += true_travel_time(loc, p["loc"], t, c["skill"], rain, rng)
+            out[p["id"]] = t
+            t += service_time(p["weight"])
+            loc = p["loc"]
+    return out

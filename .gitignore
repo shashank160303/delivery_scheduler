@@ -1,7 +1,10 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 history.csv
-eta_model.joblib
+risk_data.csv
+*.joblib
+*_log.txt
+nohup.out
 .DS_Store
-.venv/
